@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: \n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2027-01-01T22:05:12+00:00\n"
+"POT-Creation-Date: 2027-01-01T22:29:14+00:00\n"
 "Project-Id-Version: Like Photos – Client Proofing Galleries 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/like-photos/\n"
 "X-Domain: like-photos\n"
@@ -37,7 +37,7 @@ msgid "https://like.photos/"
 msgstr ""
 
 #: includes/admin-galleries.php:45
-#: includes/admin-galleries.php:108
+#: includes/admin-galleries.php:119
 #: includes/admin-settings.php:243
 #: includes/admin.php:66
 #: includes/admin.php:67
@@ -53,7 +53,7 @@ msgid "Your galleries will appear here as soon as this site is connected. It tak
 msgstr ""
 
 #: includes/admin-galleries.php:50
-#: includes/admin.php:486
+#: includes/admin.php:556
 msgid "Connect"
 msgstr ""
 
@@ -62,7 +62,7 @@ msgid "like.photos no longer accepts the saved key, so your galleries are hidden
 msgstr ""
 
 #: includes/admin-galleries.php:70
-#: includes/admin.php:490
+#: includes/admin.php:560
 msgid "Fix it in Settings"
 msgstr ""
 
@@ -72,190 +72,241 @@ msgstr ""
 msgid "Showing the copy saved %s ago."
 msgstr ""
 
-#: includes/admin-galleries.php:118
+#: includes/admin-galleries.php:129
 msgid "No active galleries yet"
 msgstr ""
 
-#: includes/admin-galleries.php:119
+#: includes/admin-galleries.php:130
 msgid "Create a gallery and upload photos on like.photos. Then come back here and press \"Refresh\"."
 msgstr ""
 
-#: includes/admin-galleries.php:121
+#: includes/admin-galleries.php:132
 msgid "Open like.photos"
 msgstr ""
 
-#: includes/admin-galleries.php:121
-#: includes/admin-galleries.php:195
-#: includes/admin-galleries.php:328
+#: includes/admin-galleries.php:132
+#: includes/admin-galleries.php:259
+#: includes/admin-galleries.php:406
 #: includes/admin-settings.php:103
 #: includes/admin-settings.php:258
-#: includes/frontend.php:152
+#: includes/frontend.php:157
 msgid "(opens in a new tab)"
 msgstr ""
 
-#: includes/admin-galleries.php:131
+#: includes/admin-galleries.php:142
 msgid "Galleries are created and filled with photos on like.photos. Here you see the progress and the results."
 msgstr ""
 
 #. translators: %s: number of galleries.
-#: includes/admin-galleries.php:137
+#: includes/admin-galleries.php:148
 #, php-format
 msgid "Only the newest %s galleries are shown."
 msgstr ""
 
-#: includes/admin-galleries.php:147
+#: includes/admin-galleries.php:161
+msgid "Galleries list on your site"
+msgstr ""
+
+#: includes/admin-galleries.php:163
+msgid "The \"Like Photos: Client Galleries\" block and the [like_photos_galleries] shortcode show only the galleries you tick in the \"On your site\" column. A gallery you place on a page by itself is always shown."
+msgstr ""
+
+#. translators: 1: number of galleries in the list on the site, 2: number of all galleries.
+#: includes/admin-galleries.php:170
+#, php-format
+msgid "On your site now: %1$s of %2$s."
+msgstr ""
+
+#: includes/admin-galleries.php:180
+msgid "Show new galleries on my site automatically"
+msgstr ""
+
+#: includes/admin-galleries.php:183
+msgid "Leave this off if some of your shoots are private. A new gallery then stays off your site until you tick it."
+msgstr ""
+
+#: includes/admin-galleries.php:188
+#: includes/admin-galleries.php:219
+msgid "Save changes"
+msgstr ""
+
+#: includes/admin-galleries.php:190
+msgid "Tick all"
+msgstr ""
+
+#: includes/admin-galleries.php:192
+msgid "Untick all"
+msgstr ""
+
+#: includes/admin-galleries.php:194
+#: includes/admin-galleries.php:220
+msgid "You have changes that are not saved yet."
+msgstr ""
+
+#: includes/admin-galleries.php:200
 msgid "Cover"
 msgstr ""
 
-#: includes/admin-galleries.php:148
+#: includes/admin-galleries.php:201
 #: build/index.js:2
-#: src/gallery/edit.js:116
-#: src/gallery/edit.js:128
+#: src/gallery/edit.js:138
+#: src/gallery/edit.js:170
 msgid "Gallery"
 msgstr ""
 
-#: includes/admin-galleries.php:149
 #: includes/admin-galleries.php:202
+#: includes/admin-galleries.php:266
+msgid "On your site"
+msgstr ""
+
+#: includes/admin-galleries.php:203
+#: includes/admin-galleries.php:280
 #: includes/admin-settings.php:239
 msgid "Photos"
 msgstr ""
 
-#: includes/admin-galleries.php:150
-#: includes/admin-galleries.php:205
+#: includes/admin-galleries.php:204
+#: includes/admin-galleries.php:283
 msgid "Selection"
 msgstr ""
 
-#: includes/admin-galleries.php:151
-#: includes/admin-galleries.php:216
+#: includes/admin-galleries.php:205
+#: includes/admin-galleries.php:294
 msgid "Created"
 msgstr ""
 
-#: includes/admin-galleries.php:152
-#: includes/admin-galleries.php:219
+#: includes/admin-galleries.php:206
+#: includes/admin-galleries.php:297
 msgid "Expires"
 msgstr ""
 
-#: includes/admin-galleries.php:190
+#: includes/admin-galleries.php:254
 msgid "No public link yet, so this gallery is not shown on your site."
 msgstr ""
 
-#: includes/admin-galleries.php:193
+#: includes/admin-galleries.php:257
 msgid "Results"
 msgstr ""
 
-#: includes/admin-galleries.php:195
-#: includes/admin-galleries.php:328
+#: includes/admin-galleries.php:259
+#: includes/admin-galleries.php:406
 msgid "Open gallery"
 msgstr ""
 
-#: includes/admin-galleries.php:196
-#: includes/admin-galleries.php:331
+#: includes/admin-galleries.php:260
+#: includes/admin-galleries.php:409
 msgid "Copy link"
 msgstr ""
 
-#: includes/admin-galleries.php:197
+#: includes/admin-galleries.php:261
 msgid "Copy shortcode"
 msgstr ""
 
-#: includes/admin-galleries.php:200
+#: includes/admin-galleries.php:264
 msgid "Show more details"
 msgstr ""
 
-#: includes/admin-galleries.php:212
-#: includes/admin-galleries.php:341
+#. translators: %s: gallery name.
+#: includes/admin-galleries.php:273
+#, php-format
+msgid "Show \"%s\" in the galleries list on your site"
+msgstr ""
+
+#: includes/admin-galleries.php:290
+#: includes/admin-galleries.php:419
 msgid "No clients yet"
 msgstr ""
 
-#: includes/admin-galleries.php:224
+#: includes/admin-galleries.php:302
 msgid "No end date"
 msgstr ""
 
 #. translators: 1: clients who finished selecting, 2: all clients of the gallery.
-#: includes/admin-galleries.php:242
+#: includes/admin-galleries.php:320
 #, php-format
 msgid "Clients finished: %1$s of %2$s"
 msgstr ""
 
 #. translators: %s: number of selected photos.
-#: includes/admin-galleries.php:257
+#: includes/admin-galleries.php:335
 #, php-format
 msgid "Selected photos: %s"
 msgstr ""
 
 #. translators: %s: gallery name.
-#: includes/admin-galleries.php:293
+#: includes/admin-galleries.php:371
 #, php-format
 msgid "Results: %s"
 msgstr ""
 
-#: includes/admin-galleries.php:297
+#: includes/admin-galleries.php:375
 msgid "Gallery results"
 msgstr ""
 
-#: includes/admin-galleries.php:309
+#: includes/admin-galleries.php:387
 msgid "All galleries"
 msgstr ""
 
 #. translators: %s: number of photos.
-#: includes/admin-galleries.php:318
+#: includes/admin-galleries.php:396
 #, php-format
 msgid "Photos in the gallery: %s"
 msgstr ""
 
-#: includes/admin-galleries.php:342
+#: includes/admin-galleries.php:420
 msgid "Send the gallery link to your client. Their selection will appear here."
 msgstr ""
 
-#: includes/admin-galleries.php:348
-#: includes/admin-galleries.php:415
+#: includes/admin-galleries.php:426
+#: includes/admin-galleries.php:493
 msgid "Copy file names"
 msgstr ""
 
-#: includes/admin-galleries.php:350
+#: includes/admin-galleries.php:428
 msgid "separated by commas"
 msgstr ""
 
-#: includes/admin-galleries.php:351
+#: includes/admin-galleries.php:429
 msgid "separated by spaces"
 msgstr ""
 
-#: includes/admin-galleries.php:352
+#: includes/admin-galleries.php:430
 msgid "one per line"
 msgstr ""
 
-#: includes/admin-galleries.php:356
+#: includes/admin-galleries.php:434
 msgid "without the file extension (.jpg)"
 msgstr ""
 
-#: includes/admin-galleries.php:358
+#: includes/admin-galleries.php:436
 msgid "Paste the list into the search box of your photo software to find the selected photos. Most programs understand commas or spaces. Remove the extension if you search among RAW files."
 msgstr ""
 
-#: includes/admin-galleries.php:381
+#: includes/admin-galleries.php:459
 msgid "Client without an email"
 msgstr ""
 
-#: includes/admin-galleries.php:390
+#: includes/admin-galleries.php:468
 msgid "Finished selecting"
 msgstr ""
 
-#: includes/admin-galleries.php:398
+#: includes/admin-galleries.php:476
 msgid "Still selecting"
 msgstr ""
 
-#: includes/admin-galleries.php:405
+#: includes/admin-galleries.php:483
 msgid "Message from the client"
 msgstr ""
 
-#: includes/admin-galleries.php:411
+#: includes/admin-galleries.php:489
 msgid "File names of the selected photos"
 msgstr ""
 
-#: includes/admin-galleries.php:418
+#: includes/admin-galleries.php:496
 msgid "like.photos did not send any file names for this client."
 msgstr ""
 
-#: includes/admin-galleries.php:420
+#: includes/admin-galleries.php:498
 msgid "File names appear here after the client finishes selecting."
 msgstr ""
 
@@ -396,7 +447,7 @@ msgid "Show galleries on your site"
 msgstr ""
 
 #: includes/admin-settings.php:286
-msgid "All galleries on one page"
+msgid "A page with your galleries"
 msgstr ""
 
 #: includes/admin-settings.php:287
@@ -407,18 +458,24 @@ msgstr ""
 msgid "Copy"
 msgstr ""
 
-#: includes/admin-settings.php:293
+#. translators: %s: address of the Galleries screen.
+#: includes/admin-settings.php:297
+#, php-format
+msgid "The page shows only the galleries you tick on the <a href=\"%s\">Galleries</a> screen. Until you tick one, the page stays empty."
+msgstr ""
+
+#: includes/admin-settings.php:305
 msgid "One gallery"
 msgstr ""
 
 #. translators: %s: address of the Galleries screen.
-#: includes/admin-settings.php:299
+#: includes/admin-settings.php:311
 #, php-format
-msgid "Add the block \"Like Photos: Single Gallery\" and choose the gallery. Or copy a ready shortcode on the <a href=\"%s\">Galleries</a> screen."
+msgid "Add the block \"Like Photos: Single Gallery\" and choose the gallery. Or copy a ready shortcode on the <a href=\"%s\">Galleries</a> screen. A gallery you place this way is always shown, ticked or not."
 msgstr ""
 
-#: includes/admin-settings.php:307
-msgid "A card opens the gallery on like.photos in a new tab. Galleries without a public link are skipped. Everyone who can open the page sees the names and covers of all your active galleries. To keep the list private, make the page password protected."
+#: includes/admin-settings.php:319
+msgid "A card opens the gallery on like.photos in a new tab. Galleries without a public link are skipped. Everyone who can open the page sees the names and covers of the galleries on it."
 msgstr ""
 
 #: includes/admin.php:78
@@ -451,50 +508,58 @@ msgid "Disconnected. The key was removed from this site."
 msgstr ""
 
 #: includes/admin.php:174
-#: includes/admin.php:285
+#: includes/admin.php:291
 msgid "Updated just now."
 msgstr ""
 
 #: includes/admin.php:177
-msgid "That does not look like a like.photos key. A key starts with lkp_. Copy the whole key and paste it again."
+msgid "Saved. The galleries list on your site is up to date."
 msgstr ""
 
 #: includes/admin.php:180
+msgid "Nothing was saved, because the form did not arrive completely. Please try again. If it happens again, ask your hosting company to raise the PHP limit \"max_input_vars\"."
+msgstr ""
+
+#: includes/admin.php:183
+msgid "That does not look like a like.photos key. A key starts with lkp_. Copy the whole key and paste it again."
+msgstr ""
+
+#: includes/admin.php:186
 msgid "like.photos did not accept this key. Copy the whole key again, or get a new one with the \"Get your key\" button."
 msgstr ""
 
-#: includes/admin.php:224
+#: includes/admin.php:230
 msgid "Technical details:"
 msgstr ""
 
 #. translators: %s: time span, for example "3 minutes".
-#: includes/admin.php:290
+#: includes/admin.php:296
 #, php-format
 msgid "Updated %s ago."
 msgstr ""
 
-#: includes/admin.php:333
+#: includes/admin.php:339
 msgid "Refresh"
 msgstr ""
 
-#: includes/admin.php:350
+#: includes/admin.php:356
 msgid "Sorry, you are not allowed to do this."
 msgstr ""
 
-#: includes/admin.php:485
+#: includes/admin.php:555
 msgid "Like Photos is active. Connect your like.photos account to show your galleries on this site."
 msgstr ""
 
-#: includes/admin.php:489
+#: includes/admin.php:559
 msgid "Like Photos: like.photos no longer accepts the saved key, so your galleries are hidden on this site."
 msgstr ""
 
-#: includes/admin.php:516
+#: includes/admin.php:586
 msgid "This site shows client photo galleries that are hosted by like.photos. Gallery cover images are loaded from like.photos, so like.photos receives the IP address and browser details of visitors who open a page with galleries. When a visitor opens a gallery, it opens on like.photos."
 msgstr ""
 
 #. translators: %s: link to the like.photos privacy policy.
-#: includes/admin.php:519
+#: includes/admin.php:589
 #, php-format
 msgid "The like.photos privacy policy: %s"
 msgstr ""
@@ -557,75 +622,83 @@ msgstr[1] ""
 msgid "Untitled gallery"
 msgstr ""
 
-#: includes/frontend.php:103
+#: includes/frontend.php:105
+msgid "Open the Galleries screen"
+msgstr ""
+
+#: includes/frontend.php:107
 #: build/index.js:2
-#: src/gallery/edit.js:103
+#: src/gallery/edit.js:122
 msgid "Open the plugin settings"
 msgstr ""
 
-#: includes/frontend.php:106
+#: includes/frontend.php:111
 msgid "Only you see this note. Visitors do not."
 msgstr ""
 
-#: includes/frontend.php:118
+#: includes/frontend.php:123
 msgid "This site is not connected to like.photos yet, so no galleries are shown."
 msgstr ""
 
-#: includes/frontend.php:177
+#: includes/frontend.php:182
 msgid "There are no galleries to show right now."
 msgstr ""
 
-#: includes/frontend.php:186
-msgid "You have no active galleries with a public link yet. Create one on like.photos and it will appear here within a few minutes."
+#: includes/frontend.php:195
+msgid "You have no active galleries with a public link yet. Create one on like.photos, then tick it on the Galleries screen."
 msgstr ""
 
-#: includes/frontend.php:236
+#: includes/frontend.php:197
+msgid "No gallery is ticked for the list on your site yet. Tick the ones to show on the Galleries screen and save."
+msgstr ""
+
+#: includes/frontend.php:252
 msgid "No gallery is chosen here yet. Choose a gallery in the block, or copy a ready shortcode on the Galleries screen."
 msgstr ""
 
-#: includes/frontend.php:241
+#: includes/frontend.php:257
 msgid "This gallery cannot be shown. It may be archived or expired, or it has no public link yet."
 msgstr ""
 
 #: build/index.js:1
-#: src/gallery/edit.js:48
+#: src/gallery/edit.js:55
 msgid "Could not load your galleries. Reload the page and try again."
 msgstr ""
 
 #: build/index.js:1
-#: src/gallery/edit.js:68
+#: src/gallery/edit.js:79
 msgid "Choose a gallery"
 msgstr ""
 
 #. translators: %s: gallery name.
 #: build/index.js:2
-#: src/gallery/edit.js:75
+#: src/gallery/edit.js:86
 #, js-format
 msgid "%s (no public link yet)"
 msgstr ""
 
 #: build/index.js:2
-#: src/gallery/edit.js:86
+#: src/gallery/edit.js:101
 msgid "Gallery that is not available now"
 msgstr ""
 
 #: build/index.js:2
-#: src/gallery/edit.js:112
+#: src/gallery/edit.js:131
 msgid "You have no active galleries yet. Create one on like.photos first."
 msgstr ""
 
 #: build/index.js:2
-#: src/gallery/edit.js:98
+#: src/gallery/edit.js:116
 msgid "Connect your like.photos account first."
 msgstr ""
 
 #: build/index.js:2
-#: src/gallery/edit.js:139
+#: src/gallery/edit.js:155
 msgid "Like Photos: Single Gallery"
 msgstr ""
 
 #: build/index.js:2
-#: src/gallery/edit.js:140
+#: src/gallery/edit.js:156
 msgid "Choose the gallery to show as a card."
 msgstr ""
 

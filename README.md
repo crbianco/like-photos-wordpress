@@ -14,6 +14,8 @@ A free WordPress plugin that connects a photographer's site to
    with "Copy file names".
 3. **Galleries on the site.** `[like_photos_galleries]` and
    `[like_photos_gallery id="…"]`, plus two blocks with the same output.
+   The photographer ticks which galleries appear in the list. Nothing is shown
+   until it is ticked.
 
 | Connect | Galleries | Results |
 | --- | --- | --- |
@@ -44,6 +46,7 @@ compiled block script in `build/` is committed.
 | Task | Command |
 | --- | --- |
 | Build the block editor script | `npm run build` |
+| Check JavaScript style | `npm run lint:js` |
 | Check PHP syntax | `npm run lint:php` |
 | Coding standards and PHP 7.4 compatibility | `composer install`, then `composer lint` |
 | Refresh translations (needs WP-CLI) | `bash bin/make-i18n.sh` |

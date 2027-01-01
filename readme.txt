@@ -22,6 +22,7 @@ You upload a shoot to like.photos and send the client a link. The client marks t
 * See all active galleries in the admin with the cover, the number of photos, how many clients have finished and how many photos are selected.
 * Open the results of a gallery and copy the file names each client picked. Paste the list into the search box of your photo software to find the photos.
 * Add a client galleries page to your site with the "Like Photos: Client Galleries" block or the `[like_photos_galleries]` shortcode.
+* Choose which galleries appear on that page. Nothing is shown until you tick it, so a private shoot never ends up on your site by accident.
 * Show one gallery as a card with the "Like Photos: Single Gallery" block or the `[like_photos_gallery id="..."]` shortcode.
 
 = Good to know =
@@ -81,7 +82,8 @@ The plugin has no tracking and no analytics, and it loads no scripts or fonts fr
 3. Press "Get your key". like.photos opens in a new tab. Sign in or create an account and copy your key.
 4. Paste the key into the field and press "Verify".
 5. Open Like Photos, Galleries to see your galleries.
-6. To show galleries on your site, add the "Like Photos: Client Galleries" block to a page, or paste the `[like_photos_galleries]` shortcode.
+6. Tick the galleries you want on your site in the "On your site" column and press "Save changes".
+7. Add the "Like Photos: Client Galleries" block to a page, or paste the `[like_photos_galleries]` shortcode.
 
 == Frequently Asked Questions ==
 
@@ -97,13 +99,19 @@ On like.photos. The plugin never copies photos to your WordPress hosting. It onl
 
 No. The plugin has no paid or locked features. How many photos and galleries you can have depends on your like.photos plan.
 
+= Which galleries appear on my site? =
+
+Only the ones you tick. Open Like Photos, Galleries, tick the galleries in the "On your site" column and press "Save changes". A new gallery stays off your site until you tick it. If all your shoots are public anyway, tick "Show new galleries on my site automatically" and you do not have to come back for each new gallery.
+
+A gallery you place on a page by itself, with the "Like Photos: Single Gallery" block or the `[like_photos_gallery id="..."]` shortcode, is always shown. Placing it is already your decision.
+
 = Who can see the galleries page? =
 
-Everyone who can open the page. The page lists the names and covers of all your active galleries that have a public link. If you want only some people to see the list, set the page visibility to "Password protected" in the editor, or show single galleries with the "Like Photos: Single Gallery" block.
+Everyone who can open the page. They see the names and covers of the galleries you ticked. If only some people should see the list, set the page visibility to "Password protected" in the editor.
 
 = A gallery does not appear on my site. Why? =
 
-Check three things. The gallery has to be active on like.photos. It needs a public link (the plugin tells you on the Galleries screen when it has none). And the site keeps a copy of the list for five minutes, so a new gallery can take that long to appear. Press "Refresh" on the Galleries screen to update the list at once.
+Check four things. It has to be ticked in the "On your site" column on the Galleries screen. The gallery has to be active on like.photos. It needs a public link (the plugin tells you on the Galleries screen when it has none). And the site keeps a copy of the list for five minutes, so a new gallery can take that long to show up on the Galleries screen. Press "Refresh" there to update the list at once.
 
 = How do I find the selected photos in my photo software? =
 
@@ -119,11 +127,11 @@ Your site keeps working. Visitors see the last saved list of galleries for up to
 
 = What does the plugin keep on my site? =
 
-Your key, and a temporary copy of what like.photos returned: your account details, the list of galleries, and the results you opened (client emails, their messages and the file names they picked). The copy is refreshed after five minutes and is deleted after twelve hours at the latest. Photos are never stored on your site.
+Your key, your choice of which galleries appear on the site, and a temporary copy of what like.photos returned: your account details, the list of galleries, and the results you opened (client emails, their messages and the file names they picked). The copy is refreshed after five minutes and is deleted after twelve hours at the latest. Photos are never stored on your site.
 
 = What is removed when I delete the plugin? =
 
-Your key, the plugin's settings and everything it cached. Your galleries and photos on like.photos are not touched.
+Your key, your choice of galleries for the site and everything the plugin cached. Your galleries and photos on like.photos are not touched.
 
 = Which languages are included? =
 
@@ -140,4 +148,5 @@ In the `src` folder of the plugin. The file in `build` is made from it with `@wo
 * Connect a like.photos account with a personal key.
 * Galleries list and selection results in the admin, with "Copy file names".
 * Client galleries grid and single gallery card as blocks and shortcodes.
+* You choose which galleries appear in the grid. Nothing is shown until you tick it.
 * Ukrainian translation.

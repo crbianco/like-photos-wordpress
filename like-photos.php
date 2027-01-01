@@ -45,6 +45,7 @@ if ( ! defined( 'LKPH_SHOW_OFFER' ) ) {
 
 require_once LKPH_DIR . 'includes/api.php';
 require_once LKPH_DIR . 'includes/data.php';
+require_once LKPH_DIR . 'includes/visibility.php';
 require_once LKPH_DIR . 'includes/frontend.php';
 require_once LKPH_DIR . 'includes/blocks.php';
 

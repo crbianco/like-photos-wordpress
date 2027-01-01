@@ -95,7 +95,7 @@ function lkph_single_shortcode( $gallery_id ) {
 }
 
 /**
- * The list of galleries.
+ * The list of galleries, with the choice of which ones appear on the site.
  *
  * @return void
  */
@@ -103,6 +103,17 @@ function lkph_render_galleries_list() {
 	$result    = lkph_get_galleries();
 	$items     = is_array( $result['data'] ) && isset( $result['data']['items'] ) ? $result['data']['items'] : array();
 	$truncated = is_array( $result['data'] ) && ! empty( $result['data']['truncated'] );
+	$choices   = lkph_get_visibility();
+	$ids       = array();
+	$on_site   = 0;
+
+	foreach ( $items as $gallery ) {
+		$ids[] = $gallery['id'];
+
+		if ( '' !== $gallery['url'] && lkph_is_gallery_listed( $gallery['id'], $choices ) ) {
+			++$on_site;
+		}
+	}
 	?>
 	<div class="wrap lkph-wrap">
 		<h1 class="wp-heading-inline"><?php esc_html_e( 'Galleries', 'like-photos' ); ?></h1>
@@ -141,25 +152,77 @@ function lkph_render_galleries_list() {
 				?>
 			</p>
 
-			<table class="wp-list-table widefat fixed striped table-view-list lkph-table">
-				<thead>
-					<tr>
-						<th scope="col" class="column-lkph-cover"><span class="screen-reader-text"><?php esc_html_e( 'Cover', 'like-photos' ); ?></span></th>
-						<th scope="col" class="column-primary"><?php esc_html_e( 'Gallery', 'like-photos' ); ?></th>
-						<th scope="col" class="column-lkph-photos"><?php esc_html_e( 'Photos', 'like-photos' ); ?></th>
-						<th scope="col"><?php esc_html_e( 'Selection', 'like-photos' ); ?></th>
-						<th scope="col" class="column-lkph-date"><?php esc_html_e( 'Created', 'like-photos' ); ?></th>
-						<th scope="col" class="column-lkph-date"><?php esc_html_e( 'Expires', 'like-photos' ); ?></th>
-					</tr>
-				</thead>
-				<tbody>
-					<?php
-					foreach ( $items as $gallery ) {
-						lkph_render_gallery_row( $gallery );
-					}
-					?>
-				</tbody>
-			</table>
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" id="lkph-visibility-form">
+				<input type="hidden" name="action" value="lkph_save_visibility">
+				<?php wp_nonce_field( 'lkph_visibility', 'lkph_visibility_nonce' ); ?>
+				<input type="hidden" name="lkph_known" value="<?php echo esc_attr( implode( ',', $ids ) ); ?>">
+
+				<div class="lkph-visibility">
+					<h2><?php esc_html_e( 'Galleries list on your site', 'like-photos' ); ?></h2>
+					<p>
+						<?php esc_html_e( 'The "Like Photos: Client Galleries" block and the [like_photos_galleries] shortcode show only the galleries you tick in the "On your site" column. A gallery you place on a page by itself is always shown.', 'like-photos' ); ?>
+					</p>
+					<p>
+						<strong>
+							<?php
+							printf(
+								/* translators: 1: number of galleries in the list on the site, 2: number of all galleries. */
+								esc_html__( 'On your site now: %1$s of %2$s.', 'like-photos' ),
+								esc_html( number_format_i18n( $on_site ) ),
+								esc_html( number_format_i18n( count( $items ) ) )
+							);
+							?>
+						</strong>
+					</p>
+					<p>
+						<label for="lkph-auto">
+							<input type="checkbox" id="lkph-auto" name="lkph_auto" value="1" <?php checked( $choices['auto'] ); ?>>
+							<?php esc_html_e( 'Show new galleries on my site automatically', 'like-photos' ); ?>
+						</label>
+						<br>
+						<span class="description"><?php esc_html_e( 'Leave this off if some of your shoots are private. A new gallery then stays off your site until you tick it.', 'like-photos' ); ?></span>
+					</p>
+				</div>
+
+				<div class="lkph-save-bar">
+					<button type="submit" class="button button-primary"><?php esc_html_e( 'Save changes', 'like-photos' ); ?></button>
+					<span class="hide-if-no-js">
+						<button type="button" class="button-link" data-lkph-tick="all"><?php esc_html_e( 'Tick all', 'like-photos' ); ?></button>
+						|
+						<button type="button" class="button-link" data-lkph-tick="none"><?php esc_html_e( 'Untick all', 'like-photos' ); ?></button>
+					</span>
+					<span class="lkph-unsaved" role="status" hidden><?php esc_html_e( 'You have changes that are not saved yet.', 'like-photos' ); ?></span>
+				</div>
+
+				<table class="wp-list-table widefat fixed striped table-view-list lkph-table">
+					<thead>
+						<tr>
+							<th scope="col" class="column-lkph-cover"><span class="screen-reader-text"><?php esc_html_e( 'Cover', 'like-photos' ); ?></span></th>
+							<th scope="col" class="column-primary"><?php esc_html_e( 'Gallery', 'like-photos' ); ?></th>
+							<th scope="col" class="column-lkph-site"><?php esc_html_e( 'On your site', 'like-photos' ); ?></th>
+							<th scope="col" class="column-lkph-photos"><?php esc_html_e( 'Photos', 'like-photos' ); ?></th>
+							<th scope="col" class="column-lkph-selection"><?php esc_html_e( 'Selection', 'like-photos' ); ?></th>
+							<th scope="col" class="column-lkph-date"><?php esc_html_e( 'Created', 'like-photos' ); ?></th>
+							<th scope="col" class="column-lkph-date"><?php esc_html_e( 'Expires', 'like-photos' ); ?></th>
+						</tr>
+					</thead>
+					<tbody>
+						<?php
+						foreach ( $items as $gallery ) {
+							lkph_render_gallery_row( $gallery, lkph_is_gallery_listed( $gallery['id'], $choices ) );
+						}
+						?>
+					</tbody>
+				</table>
+
+				<div class="lkph-save-bar">
+					<button type="submit" class="button button-primary"><?php esc_html_e( 'Save changes', 'like-photos' ); ?></button>
+					<span class="lkph-unsaved" role="status" hidden><?php esc_html_e( 'You have changes that are not saved yet.', 'like-photos' ); ?></span>
+				</div>
+
+				<?php // Keep this field last. The handler uses it to tell that the whole form arrived. ?>
+				<input type="hidden" name="lkph_form_end" value="1">
+			</form>
 		<?php endif; ?>
 	</div>
 	<?php
@@ -169,9 +232,10 @@ function lkph_render_galleries_list() {
  * One row of the galleries table.
  *
  * @param array $gallery Gallery data.
+ * @param bool  $listed  Whether the gallery is ticked for the list on the site.
  * @return void
  */
-function lkph_render_gallery_row( $gallery ) {
+function lkph_render_gallery_row( $gallery, $listed ) {
 	$name        = lkph_gallery_name( $gallery );
 	$results_url = lkph_admin_url( 'galleries', array( 'gallery' => $gallery['id'] ) );
 	$has_link    = '' !== $gallery['url'];
@@ -199,10 +263,24 @@ function lkph_render_gallery_row( $gallery ) {
 			</div>
 			<button type="button" class="toggle-row"><span class="screen-reader-text"><?php esc_html_e( 'Show more details', 'like-photos' ); ?></span></button>
 		</td>
+		<td class="column-lkph-site" data-colname="<?php esc_attr_e( 'On your site', 'like-photos' ); ?>">
+			<label>
+				<input type="checkbox" name="lkph_show[]" value="<?php echo esc_attr( $gallery['id'] ); ?>" <?php checked( $listed ); ?>>
+				<span class="screen-reader-text">
+					<?php
+					printf(
+						/* translators: %s: gallery name. */
+						esc_html__( 'Show "%s" in the galleries list on your site', 'like-photos' ),
+						esc_html( $name )
+					);
+					?>
+				</span>
+			</label>
+		</td>
 		<td class="column-lkph-photos" data-colname="<?php esc_attr_e( 'Photos', 'like-photos' ); ?>">
 			<?php echo esc_html( number_format_i18n( $gallery['photo_count'] ) ); ?>
 		</td>
-		<td data-colname="<?php esc_attr_e( 'Selection', 'like-photos' ); ?>">
+		<td class="column-lkph-selection" data-colname="<?php esc_attr_e( 'Selection', 'like-photos' ); ?>">
 			<?php
 			if ( $gallery['clients_total'] > 0 ) {
 				echo esc_html( lkph_clients_progress_text( $gallery['clients_finished'], $gallery['clients_total'] ) );

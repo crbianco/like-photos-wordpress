@@ -173,6 +173,12 @@ function lkph_notice_text( $code, $data = array() ) {
 		case 'refreshed':
 			return __( 'Updated just now.', 'like-photos' );
 
+		case 'visibility_saved':
+			return __( 'Saved. The galleries list on your site is up to date.', 'like-photos' );
+
+		case 'visibility_incomplete':
+			return __( 'Nothing was saved, because the form did not arrive completely. Please try again. If it happens again, ask your hosting company to raise the PHP limit "max_input_vars".', 'like-photos' );
+
 		case 'key_format':
 			return __( 'That does not look like a like.photos key. A key starts with lkp_. Copy the whole key and paste it again.', 'like-photos' );
 
@@ -392,6 +398,7 @@ function lkph_handle_connect() {
 	lkph_clear_key_invalid();
 	lkph_flush_cache();
 	lkph_cache_set( 'account', $account );
+	lkph_bind_visibility_to_account( $account );
 
 	lkph_set_notice( 'success', 'connected' );
 	wp_safe_redirect( lkph_admin_url( 'settings' ) );
@@ -451,6 +458,69 @@ function lkph_handle_refresh() {
 	exit;
 }
 add_action( 'admin_post_lkph_refresh', 'lkph_handle_refresh' );
+
+/**
+ * "Save changes" on the Galleries screen: which galleries are in the list on the site.
+ *
+ * @return void
+ */
+function lkph_handle_save_visibility() {
+	lkph_require_capability();
+	check_admin_referer( 'lkph_visibility', 'lkph_visibility_nonce' );
+
+	// This is the last field of the form. When it is missing, the server cut the form short.
+	if ( empty( $_POST['lkph_form_end'] ) ) {
+		lkph_set_notice( 'error', 'visibility_incomplete' );
+		wp_safe_redirect( lkph_admin_url( 'galleries' ) );
+		exit;
+	}
+
+	// Every gallery that was on the screen, and the ones that were ticked.
+	$known  = isset( $_POST['lkph_known'] ) ? explode( ',', sanitize_text_field( wp_unslash( $_POST['lkph_known'] ) ) ) : array();
+	$ticked = isset( $_POST['lkph_show'] ) && is_array( $_POST['lkph_show'] ) ? array_map( 'sanitize_text_field', wp_unslash( $_POST['lkph_show'] ) ) : array();
+
+	$known  = lkph_clean_id_list( $known );
+	$ticked = array_fill_keys( lkph_clean_id_list( $ticked ), true );
+
+	$choices = lkph_get_visibility();
+	$show    = array_fill_keys( $choices['show'], true );
+	$hide    = array_fill_keys( $choices['hide'], true );
+
+	foreach ( $known as $gallery_id ) {
+		if ( isset( $ticked[ $gallery_id ] ) ) {
+			$show[ $gallery_id ] = true;
+			unset( $hide[ $gallery_id ] );
+		} else {
+			$hide[ $gallery_id ] = true;
+			unset( $show[ $gallery_id ] );
+		}
+	}
+
+	// Forget galleries that no longer exist, but only when the complete list is at hand.
+	$result = lkph_get_galleries();
+
+	if ( null === $result['error'] && is_array( $result['data'] ) && empty( $result['data']['truncated'] ) ) {
+		$existing = array();
+
+		foreach ( $result['data']['items'] as $gallery ) {
+			$existing[ $gallery['id'] ] = true;
+		}
+
+		$show = array_intersect_key( $show, $existing );
+		$hide = array_intersect_key( $hide, $existing );
+	}
+
+	$choices['auto'] = ! empty( $_POST['lkph_auto'] );
+	$choices['show'] = array_map( 'strval', array_keys( $show ) );
+	$choices['hide'] = array_map( 'strval', array_keys( $hide ) );
+
+	lkph_save_visibility( $choices );
+
+	lkph_set_notice( 'success', 'visibility_saved' );
+	wp_safe_redirect( lkph_admin_url( 'galleries' ) );
+	exit;
+}
+add_action( 'admin_post_lkph_save_visibility', 'lkph_handle_save_visibility' );
 
 /*
  * Notices outside the plugin screens.

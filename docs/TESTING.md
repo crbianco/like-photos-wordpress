@@ -52,8 +52,9 @@ public link, if you can arrange that.
 ## 2. Galleries in the admin (Part 2)
 
 - [ ] Like Photos, Galleries lists your active galleries, newest first.
-- [ ] Every row has a cover (or a grey placeholder), the name, the number of photos,
-      "Clients finished: X of Y", "Selected photos: N", created and expiry dates.
+- [ ] Every row has a cover (or a grey placeholder), the name, an "On your site"
+      checkbox, the number of photos, "Clients finished: X of Y",
+      "Selected photos: N", created and expiry dates.
 - [ ] Numbers match like.photos.
 - [ ] A gallery without a public link says so, and has only the "Results" action.
 - [ ] "Open gallery" opens the gallery on like.photos in a new tab.
@@ -63,6 +64,31 @@ public link, if you can arrange that.
       "Refresh": it appears.
 - [ ] More than 50 galleries (if you have them): all of them are listed.
 - [ ] Narrow the browser window to phone width: the table is still usable.
+
+## 2a. Which galleries are on the site
+
+- [ ] Right after connecting, no gallery is ticked and the screen says
+      "On your site now: 0 of N."
+- [ ] A page with `[like_photos_galleries]`, viewed logged out, shows "There are no
+      galleries to show right now." Logged in as administrator it also shows a note
+      with a link to the Galleries screen.
+- [ ] Tick two galleries. A yellow "You have changes that are not saved yet." appears.
+      Press "Save changes": a green notice, and the counter says 2.
+- [ ] The page now shows exactly those two galleries, logged out.
+- [ ] Untick one, save: it is gone from the page.
+- [ ] "Tick all", save: every gallery with a public link is on the page.
+      "Untick all", save: the page is empty again.
+- [ ] A gallery without a public link can be ticked, but does not appear until it
+      gets a link.
+- [ ] Leave "Show new galleries on my site automatically" off. Create a gallery on
+      like.photos, press "Refresh": the new gallery is listed here, unticked, and is
+      not on the site.
+- [ ] Tick "Show new galleries on my site automatically", save. Create another
+      gallery, "Refresh": it is ticked and on the site without further action.
+- [ ] A page with a single gallery (`[like_photos_gallery id="…"]` or the "Single
+      Gallery" block) shows that gallery even when it is not ticked.
+- [ ] "Disconnect", then connect the same account again: the ticks are still there.
+- [ ] Connect a different like.photos account: nothing is ticked.
 
 ## 3. Results
 
@@ -84,8 +110,9 @@ public link, if you can arrange that.
 
 ## 4. Galleries on the site: shortcodes
 
+- [ ] Tick a few galleries on the Galleries screen first (section 2a).
 - [ ] Create a page with `[like_photos_galleries]`. View it logged out (a private
-      window): a grid of cards with cover and name.
+      window): a grid of cards with cover and name, only for the ticked galleries.
 - [ ] Galleries without a public link are not in the grid.
 - [ ] A card opens the gallery on like.photos in a new tab.
 - [ ] Fonts and colors of the cards match the rest of the page.
@@ -100,8 +127,9 @@ public link, if you can arrange that.
 
 - [ ] In the block editor, search the inserter for "Like". Two blocks appear:
       "Like Photos: Client Galleries" and "Like Photos: Single Gallery".
-- [ ] "Client Galleries" shows the real cards inside the editor. Clicking a card there
-      does not leave the editor.
+- [ ] "Client Galleries" shows the real cards of the ticked galleries inside the
+      editor. Clicking a card there does not leave the editor. With nothing ticked it
+      shows a note that says where to tick.
 - [ ] Try the "Wide width" alignment. Save. The page looks the same on the site.
 - [ ] "Single Gallery" first asks to choose a gallery. The list has your gallery names.
       A gallery without a public link is greyed out.
@@ -150,7 +178,7 @@ public link, if you can arrange that.
 
 - [ ] Plugins, Deactivate, Delete.
 - [ ] In the database (phpMyAdmin, or `wp option list --search="*lkph*"`) no option
-      with `lkph` in its name is left.
+      with `lkph` in its name is left, including `lkph_site_galleries`.
 - [ ] Your galleries on like.photos are untouched.
 
 ## Before sending the plugin to wordpress.org
@@ -177,13 +205,17 @@ This is what ran in the build session. It is not a replacement for the list abov
 - PHP syntax check of every file on PHP 8.3.6 and on PHP 7.4.29.
 - WordPress coding standards and a PHP 7.4+ compatibility scan (`composer lint`):
   no errors, no warnings.
-- `npm run build` and `npm run zip`: `dist/like-photos.zip`, 27 files.
+- JavaScript style check (`npm run lint:js`): clean.
+- `npm run build` and `npm run zip`: `dist/like-photos.zip`, 28 files.
 - The official Plugin Check plugin 2.2.0, all checks including the runtime ones, on
   the plugin installed from the zip: no errors, no warnings.
 - A local WordPress 7.2 on PHP 8.3 with SQLite, with the plugin installed from the
   zip and the like.photos API replaced by a stand-in that follows `docs/API.md`.
   A real browser (Chromium) went through: connect, wrong and rejected keys, account
   card, refresh, disconnect, the galleries list with 53 galleries over two API pages,
+  the "On your site" ticks (nothing shown by default, ticking, "Tick all", the
+  automatic option, a gallery without a link, forged and cut-short forms, another
+  account),
   results, copy buttons and formats, both shortcodes, both blocks in the editor,
   three themes (Ipsum, Twenty Twenty-Five, Twenty Twenty-One), phone width, every
   error from the API table (401, 404, 400, 429 with Retry-After, 503, a timeout, a

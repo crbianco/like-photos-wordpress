@@ -14,6 +14,7 @@ readme.txt               wordpress.org readme, with the external service disclos
 includes/
   api.php                One function that talks to like.photos (wp_remote_post)
   data.php               Cached account, galleries and results, error messages
+  visibility.php         Which galleries appear in the list on the site
   admin.php              Menu, assets, form handlers, notices
   admin-settings.php     Settings screen (connect, account, how to use)
   admin-galleries.php    Galleries list and the results view
@@ -49,6 +50,8 @@ docs/                    API.md, PLAN.md, TESTING.md
 3. Results view: one card per client with status, message, file names and a
    "Copy file names" button.
 4. Shortcodes `[like_photos_galleries]` and `[like_photos_gallery id="…"]`.
+   The list shows only the galleries that are ticked in the "On your site" column
+   of the admin list. Nothing is ticked at first.
 5. Blocks `like-photos/galleries` and `like-photos/gallery`, rendered by the same PHP.
 6. Front end: grid of cards that inherits theme fonts and colors. Errors never reach
    visitors, they see an empty state.
@@ -75,5 +78,12 @@ docs/                    API.md, PLAN.md, TESTING.md
 - **Block editor script is written without JSX.** A JSX build depends on
   `react-jsx-runtime`, which WordPress only ships since 6.6. The plugin supports 6.0.
 - **`build/` is committed** so a checkout of the repository works as a plugin.
+- **Galleries are off the site until ticked.** The API has no "show on site" field,
+  so the choice is stored in WordPress (`lkph_site_galleries`, autoload off). The
+  default is hidden, because the other default would publish every new client shoot
+  without anyone deciding it. One checkbox switches to "show new galleries
+  automatically" for photographers whose work is all public. The choice controls the
+  list only: a gallery placed on a page by itself is always shown. Choices belong to
+  one like.photos account and start from scratch when another account is connected.
 - **Invalid key is remembered.** After a 401 the plugin stops calling the API until a
   key is verified again, and the front end shows the empty state.

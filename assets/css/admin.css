@@ -65,6 +65,18 @@
 	width: 88px;
 }
 
+.lkph-table .column-lkph-site {
+	width: 110px;
+}
+
+.lkph-table td.column-lkph-site input[type="checkbox"] {
+	margin: 2px 0 0;
+}
+
+.lkph-table .column-lkph-selection {
+	width: 200px;
+}
+
 .lkph-table .column-lkph-photos {
 	width: 90px;
 }
@@ -91,6 +103,29 @@
 
 .lkph-table .row-actions .button-link {
 	font-size: inherit;
+}
+
+/* Which galleries are in the list on the site */
+
+.lkph-visibility {
+	max-width: 720px;
+	margin: 1.5em 0 0;
+}
+
+.lkph-visibility h2 {
+	margin-bottom: 0.5em;
+}
+
+.lkph-save-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 16px;
+	margin: 12px 0;
+}
+
+.lkph-unsaved {
+	color: #996800;
 }
 
 /* Results */

@@ -283,11 +283,23 @@ function lkph_render_howto_card() {
 	<div class="card lkph-card">
 		<h2 class="title"><?php esc_html_e( 'Show galleries on your site', 'like-photos' ); ?></h2>
 
-		<h3><?php esc_html_e( 'All galleries on one page', 'like-photos' ); ?></h3>
+		<h3><?php esc_html_e( 'A page with your galleries', 'like-photos' ); ?></h3>
 		<p><?php esc_html_e( 'Open a page in the editor and add the block "Like Photos: Client Galleries". If you use the classic editor, paste this shortcode instead:', 'like-photos' ); ?></p>
 		<p>
 			<code>[like_photos_galleries]</code>
 			<button type="button" class="button button-small hide-if-no-js" data-lkph-copy-text="[like_photos_galleries]"><?php esc_html_e( 'Copy', 'like-photos' ); ?></button>
+		</p>
+		<p>
+			<?php
+			echo wp_kses(
+				sprintf(
+					/* translators: %s: address of the Galleries screen. */
+					__( 'The page shows only the galleries you tick on the <a href="%s">Galleries</a> screen. Until you tick one, the page stays empty.', 'like-photos' ),
+					esc_url( lkph_admin_url( 'galleries' ) )
+				),
+				array( 'a' => array( 'href' => array() ) )
+			);
+			?>
 		</p>
 
 		<h3><?php esc_html_e( 'One gallery', 'like-photos' ); ?></h3>
@@ -296,7 +308,7 @@ function lkph_render_howto_card() {
 			echo wp_kses(
 				sprintf(
 					/* translators: %s: address of the Galleries screen. */
-					__( 'Add the block "Like Photos: Single Gallery" and choose the gallery. Or copy a ready shortcode on the <a href="%s">Galleries</a> screen.', 'like-photos' ),
+					__( 'Add the block "Like Photos: Single Gallery" and choose the gallery. Or copy a ready shortcode on the <a href="%s">Galleries</a> screen. A gallery you place this way is always shown, ticked or not.', 'like-photos' ),
 					esc_url( lkph_admin_url( 'galleries' ) )
 				),
 				array( 'a' => array( 'href' => array() ) )
@@ -304,7 +316,7 @@ function lkph_render_howto_card() {
 			?>
 		</p>
 
-		<p class="description"><?php esc_html_e( 'A card opens the gallery on like.photos in a new tab. Galleries without a public link are skipped. Everyone who can open the page sees the names and covers of all your active galleries. To keep the list private, make the page password protected.', 'like-photos' ); ?></p>
+		<p class="description"><?php esc_html_e( 'A card opens the gallery on like.photos in a new tab. Galleries without a public link are skipped. Everyone who can open the page sees the names and covers of the galleries on it.', 'like-photos' ); ?></p>
 	</div>
 	<?php
 }

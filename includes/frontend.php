@@ -54,7 +54,7 @@ function lkph_frontend_assets() {
 add_action( 'wp_enqueue_scripts', 'lkph_frontend_assets' );
 
 /**
- * Shortcode [like_photos_galleries]: all galleries that have a public link.
+ * Shortcode [like_photos_galleries]: the galleries that are ticked for the site and have a public link.
  *
  * @return string
  */
@@ -90,17 +90,22 @@ function lkph_can_see_hints() {
  * A note for editors. Visitors get an empty string.
  *
  * @param string $message Plain text.
+ * @param string $screen  Where the fix is: "settings", "galleries", or empty for no link.
  * @return string
  */
-function lkph_hint_html( $message ) {
+function lkph_hint_html( $message, $screen = 'settings' ) {
 	if ( '' === $message || ! lkph_can_see_hints() ) {
 		return '';
 	}
 
 	$html = '<p class="lkph-hint"><strong>Like Photos:</strong> ' . esc_html( $message );
 
-	if ( current_user_can( lkph_capability() ) ) {
-		$html .= ' <a href="' . esc_url( admin_url( 'admin.php?page=lkph-settings' ) ) . '">' . esc_html__( 'Open the plugin settings', 'like-photos' ) . '</a>.';
+	if ( '' !== $screen && current_user_can( lkph_capability() ) ) {
+		if ( 'galleries' === $screen ) {
+			$html .= ' <a href="' . esc_url( admin_url( 'admin.php?page=lkph-galleries' ) ) . '">' . esc_html__( 'Open the Galleries screen', 'like-photos' ) . '</a>.';
+		} else {
+			$html .= ' <a href="' . esc_url( admin_url( 'admin.php?page=lkph-settings' ) ) . '">' . esc_html__( 'Open the plugin settings', 'like-photos' ) . '</a>.';
+		}
 	}
 
 	$html .= ' <em>' . esc_html__( 'Only you see this note. Visitors do not.', 'like-photos' ) . '</em></p>';
@@ -164,7 +169,7 @@ function lkph_card_html( $gallery ) {
 function lkph_render_galleries( $wrapper_attributes = '' ) {
 	wp_enqueue_style( 'lkph-frontend' );
 
-	$galleries = lkph_get_public_galleries();
+	$galleries = lkph_get_listed_galleries();
 	$html      = '<div ' . ( '' !== $wrapper_attributes ? $wrapper_attributes : 'class="lkph-galleries"' ) . '>';
 
 	if ( empty( $galleries ) ) {
@@ -181,12 +186,19 @@ function lkph_render_galleries( $wrapper_attributes = '' ) {
 		}
 
 		$problem = lkph_frontend_problem();
+		$screen  = 'settings';
 
 		if ( '' === $problem ) {
-			$problem = __( 'You have no active galleries with a public link yet. Create one on like.photos and it will appear here within a few minutes.', 'like-photos' );
+			$screen = 'galleries';
+
+			if ( empty( lkph_get_public_galleries() ) ) {
+				$problem = __( 'You have no active galleries with a public link yet. Create one on like.photos, then tick it on the Galleries screen.', 'like-photos' );
+			} else {
+				$problem = __( 'No gallery is ticked for the list on your site yet. Tick the ones to show on the Galleries screen and save.', 'like-photos' );
+			}
 		}
 
-		$html .= lkph_hint_html( $problem );
+		$html .= lkph_hint_html( $problem, $screen );
 	} else {
 		$html .= '<div class="lkph-grid" role="list">';
 
@@ -205,6 +217,8 @@ function lkph_render_galleries( $wrapper_attributes = '' ) {
 /**
  * One gallery card. Used by the shortcode and by the block.
  *
+ * Placing a single gallery is a decision of its own, so it does not depend on
+ * what is ticked for the galleries list.
  * Visitors get nothing when the gallery cannot be shown. Editors get a note.
  *
  * @param string $gallery_id         Gallery ID.
@@ -232,6 +246,8 @@ function lkph_render_gallery( $gallery_id, $wrapper_attributes = '' ) {
 		return '<div ' . $attributes . '>' . lkph_card_html( $found ) . '</div>';
 	}
 
+	$screen = 'galleries';
+
 	if ( '' === $gallery_id ) {
 		$problem = __( 'No gallery is chosen here yet. Choose a gallery in the block, or copy a ready shortcode on the Galleries screen.', 'like-photos' );
 	} else {
@@ -239,10 +255,12 @@ function lkph_render_gallery( $gallery_id, $wrapper_attributes = '' ) {
 
 		if ( '' === $problem ) {
 			$problem = __( 'This gallery cannot be shown. It may be archived or expired, or it has no public link yet.', 'like-photos' );
+		} else {
+			$screen = 'settings';
 		}
 	}
 
-	$hint = lkph_hint_html( $problem );
+	$hint = lkph_hint_html( $problem, $screen );
 
 	if ( '' === $hint ) {
 		return '';

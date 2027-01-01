@@ -21,6 +21,7 @@ function lkph_uninstall_site() {
 	delete_option( 'lkph_api_key' );
 	delete_option( 'lkph_key_invalid' );
 	delete_option( 'lkph_cache_salt' );
+	delete_option( 'lkph_site_galleries' );
 
 	// Cache names contain a hash, so they are removed by their shared prefix.
 	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- One-time cleanup on uninstall. There is no API to delete transients by prefix.
