@@ -118,10 +118,7 @@ function lkph_render_galleries_list() {
 				<h2 class="title"><?php esc_html_e( 'No active galleries yet', 'like-photos' ); ?></h2>
 				<p><?php esc_html_e( 'Create a gallery and upload photos on like.photos. Then come back here and press "Refresh".', 'like-photos' ); ?></p>
 				<p>
-					<a class="button button-primary" href="<?php echo esc_url( LKPH_SITE_URL ); ?>" target="_blank" rel="noopener">
-						<?php esc_html_e( 'Open like.photos', 'like-photos' ); ?>
-						<span class="screen-reader-text"><?php esc_html_e( '(opens in a new tab)', 'like-photos' ); ?></span>
-					</a>
+					<a class="button button-primary" href="<?php echo esc_url( LKPH_SITE_URL ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Open like.photos', 'like-photos' ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'like-photos' ); ?></span></a>
 				</p>
 			</div>
 		<?php endif; ?>
@@ -192,14 +189,11 @@ function lkph_render_gallery_row( $gallery ) {
 			<?php if ( ! $has_link ) : ?>
 				<p class="description"><?php esc_html_e( 'No public link yet, so this gallery is not shown on your site.', 'like-photos' ); ?></p>
 			<?php endif; ?>
-			<div class="row-actions">
+			<div class="row-actions visible">
 				<span class="lkph-results"><a href="<?php echo esc_url( $results_url ); ?>"><?php esc_html_e( 'Results', 'like-photos' ); ?></a></span>
 				<?php if ( $has_link ) : ?>
 					| <span class="view">
-						<a href="<?php echo esc_url( $gallery['url'] ); ?>" target="_blank" rel="noopener">
-							<?php esc_html_e( 'Open gallery', 'like-photos' ); ?>
-							<span class="screen-reader-text"><?php esc_html_e( '(opens in a new tab)', 'like-photos' ); ?></span>
-						</a>
+						<a href="<?php echo esc_url( $gallery['url'] ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Open gallery', 'like-photos' ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'like-photos' ); ?></span></a>
 					</span>
 					| <span class="hide-if-no-js">
 						<button type="button" class="button-link" data-lkph-copy-text="<?php echo esc_attr( $gallery['url'] ); ?>"><?php esc_html_e( 'Copy link', 'like-photos' ); ?></button>
@@ -337,10 +331,7 @@ function lkph_render_results_view( $gallery_id ) {
 				?>
 				<?php if ( '' !== $gallery['url'] ) : ?>
 					&middot;
-					<a href="<?php echo esc_url( $gallery['url'] ); ?>" target="_blank" rel="noopener">
-						<?php esc_html_e( 'Open gallery', 'like-photos' ); ?>
-						<span class="screen-reader-text"><?php esc_html_e( '(opens in a new tab)', 'like-photos' ); ?></span>
-					</a>
+					<a href="<?php echo esc_url( $gallery['url'] ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Open gallery', 'like-photos' ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'like-photos' ); ?></span></a>
 					<span class="hide-if-no-js">
 						&middot;
 						<button type="button" class="button-link" data-lkph-copy-text="<?php echo esc_attr( $gallery['url'] ); ?>"><?php esc_html_e( 'Copy link', 'like-photos' ); ?></button>

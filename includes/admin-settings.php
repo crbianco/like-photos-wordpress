@@ -255,10 +255,7 @@ function lkph_render_account_card() {
 			<div class="notice notice-info inline lkph-offer">
 				<p>
 					<strong><?php esc_html_e( 'Pro: $49 for the first year, then $79/year', 'like-photos' ); ?></strong>
-					<a href="<?php echo esc_url( LKPH_OFFER_URL ); ?>" target="_blank" rel="noopener">
-						<?php esc_html_e( 'See the plans', 'like-photos' ); ?>
-						<span class="screen-reader-text"><?php esc_html_e( '(opens in a new tab)', 'like-photos' ); ?></span>
-					</a>
+					<a href="<?php echo esc_url( LKPH_OFFER_URL ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'See the plans', 'like-photos' ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'like-photos' ); ?></span></a>
 				</p>
 			</div>
 		<?php endif; ?>
