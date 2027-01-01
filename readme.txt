@@ -117,6 +117,10 @@ Not yet. For now you do that on like.photos.
 
 Your site keeps working. Visitors see the last saved list of galleries for up to twelve hours. If there is no saved list, they see a short "no galleries" message and never an error.
 
+= What does the plugin keep on my site? =
+
+Your key, and a temporary copy of what like.photos returned: your account details, the list of galleries, and the results you opened (client emails, their messages and the file names they picked). The copy is refreshed after five minutes and is deleted after twelve hours at the latest. Photos are never stored on your site.
+
 = What is removed when I delete the plugin? =
 
 Your key, the plugin's settings and everything it cached. Your galleries and photos on like.photos are not touched.
