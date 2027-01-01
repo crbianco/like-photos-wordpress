@@ -7,7 +7,7 @@
 	"scripts": {
 		"build": "wp-scripts build",
 		"start": "wp-scripts start",
-		"lint:js": "wp-scripts lint-js src assets/js",
+		"lint:js": "wp-scripts lint-js src assets/js eslint.config.cjs",
 		"lint:php": "bash bin/lint-php.sh",
 		"zip": "bash bin/build-zip.sh"
 	},

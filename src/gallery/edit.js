@@ -1,4 +1,9 @@
-import { createElement as el, Fragment, useEffect, useState } from '@wordpress/element';
+import {
+	createElement as el,
+	Fragment,
+	useEffect,
+	useState,
+} from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import { InspectorControls, useBlockProps } from '@wordpress/block-editor';
 import {
@@ -33,7 +38,9 @@ function useGalleries() {
 					setState( {
 						loading: false,
 						connected: !! data.connected,
-						galleries: Array.isArray( data.galleries ) ? data.galleries : [],
+						galleries: Array.isArray( data.galleries )
+							? data.galleries
+							: [],
 						message: data.message || '',
 						settingsUrl: data.settingsUrl || '',
 					} );
@@ -45,7 +52,10 @@ function useGalleries() {
 						loading: false,
 						connected: true,
 						galleries: [],
-						message: __( 'Could not load your galleries. Reload the page and try again.', 'like-photos' ),
+						message: __(
+							'Could not load your galleries. Reload the page and try again.',
+							'like-photos'
+						),
 						settingsUrl: '',
 					} );
 				}
@@ -62,7 +72,8 @@ function useGalleries() {
 export default function GalleryEdit( { attributes, setAttributes } ) {
 	const { galleryId } = attributes;
 	const blockProps = useBlockProps();
-	const { loading, connected, galleries, message, settingsUrl } = useGalleries();
+	const { loading, connected, galleries, message, settingsUrl } =
+		useGalleries();
 
 	const options = [
 		{ value: '', label: __( 'Choose a gallery', 'like-photos' ) },
@@ -74,13 +85,17 @@ export default function GalleryEdit( { attributes, setAttributes } ) {
 						/* translators: %s: gallery name. */
 						__( '%s (no public link yet)', 'like-photos' ),
 						gallery.name
-				  ),
+					),
 			disabled: ! gallery.hasUrl,
 		} ) ),
 	];
 
 	// Keep a gallery that is no longer in the list selectable, so the choice is not lost silently.
-	if ( galleryId && ! loading && ! galleries.some( ( gallery ) => gallery.id === galleryId ) ) {
+	if (
+		galleryId &&
+		! loading &&
+		! galleries.some( ( gallery ) => gallery.id === galleryId )
+	) {
 		options.push( {
 			value: galleryId,
 			label: __( 'Gallery that is not available now', 'like-photos' ),
@@ -95,13 +110,17 @@ export default function GalleryEdit( { attributes, setAttributes } ) {
 		picker = el(
 			Fragment,
 			null,
-			el( 'p', null, __( 'Connect your like.photos account first.', 'like-photos' ) ),
+			el(
+				'p',
+				null,
+				__( 'Connect your like.photos account first.', 'like-photos' )
+			),
 			settingsUrl
 				? el(
 						Button,
 						{ variant: 'primary', href: settingsUrl },
 						__( 'Open the plugin settings', 'like-photos' )
-				  )
+					)
 				: null
 		);
 	} else if ( ! galleries.length ) {
@@ -109,7 +128,10 @@ export default function GalleryEdit( { attributes, setAttributes } ) {
 			'p',
 			null,
 			message ||
-				__( 'You have no active galleries yet. Create one on like.photos first.', 'like-photos' )
+				__(
+					'You have no active galleries yet. Create one on like.photos first.',
+					'like-photos'
+				)
 		);
 	} else {
 		picker = el( SelectControl, {
@@ -122,12 +144,6 @@ export default function GalleryEdit( { attributes, setAttributes } ) {
 		} );
 	}
 
-	const inspector = el(
-		InspectorControls,
-		null,
-		el( PanelBody, { title: __( 'Gallery', 'like-photos' ) }, picker )
-	);
-
 	if ( ! galleryId ) {
 		return el(
 			'div',
@@ -137,12 +153,22 @@ export default function GalleryEdit( { attributes, setAttributes } ) {
 				{
 					icon: 'format-image',
 					label: __( 'Like Photos: Single Gallery', 'like-photos' ),
-					instructions: __( 'Choose the gallery to show as a card.', 'like-photos' ),
+					instructions: __(
+						'Choose the gallery to show as a card.',
+						'like-photos'
+					),
 				},
 				picker
 			)
 		);
 	}
+
+	// Once a gallery is chosen, the sidebar is where it can be changed.
+	const inspector = el(
+		InspectorControls,
+		null,
+		el( PanelBody, { title: __( 'Gallery', 'like-photos' ) }, picker )
+	);
 
 	return el(
 		Fragment,
