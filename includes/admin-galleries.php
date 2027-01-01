@@ -190,17 +190,11 @@ function lkph_render_gallery_row( $gallery ) {
 				<p class="description"><?php esc_html_e( 'No public link yet, so this gallery is not shown on your site.', 'like-photos' ); ?></p>
 			<?php endif; ?>
 			<div class="row-actions visible">
-				<span class="lkph-results"><a href="<?php echo esc_url( $results_url ); ?>"><?php esc_html_e( 'Results', 'like-photos' ); ?></a></span>
+				<span class="lkph-results"><a href="<?php echo esc_url( $results_url ); ?>"><?php esc_html_e( 'Results', 'like-photos' ); ?></a><?php echo $has_link ? ' | ' : ''; ?></span>
 				<?php if ( $has_link ) : ?>
-					| <span class="view">
-						<a href="<?php echo esc_url( $gallery['url'] ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Open gallery', 'like-photos' ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'like-photos' ); ?></span></a>
-					</span>
-					| <span class="hide-if-no-js">
-						<button type="button" class="button-link" data-lkph-copy-text="<?php echo esc_attr( $gallery['url'] ); ?>"><?php esc_html_e( 'Copy link', 'like-photos' ); ?></button>
-					</span>
-					| <span class="hide-if-no-js">
-						<button type="button" class="button-link" data-lkph-copy-text="<?php echo esc_attr( lkph_single_shortcode( $gallery['id'] ) ); ?>"><?php esc_html_e( 'Copy shortcode', 'like-photos' ); ?></button>
-					</span>
+					<span class="view"><a href="<?php echo esc_url( $gallery['url'] ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Open gallery', 'like-photos' ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'like-photos' ); ?></span></a> | </span>
+					<span class="hide-if-no-js"><button type="button" class="button-link" data-lkph-copy-text="<?php echo esc_attr( $gallery['url'] ); ?>"><?php esc_html_e( 'Copy link', 'like-photos' ); ?></button> | </span>
+					<span class="hide-if-no-js"><button type="button" class="button-link" data-lkph-copy-text="<?php echo esc_attr( lkph_single_shortcode( $gallery['id'] ) ); ?>"><?php esc_html_e( 'Copy shortcode', 'like-photos' ); ?></button></span>
 				<?php endif; ?>
 			</div>
 			<button type="button" class="toggle-row"><span class="screen-reader-text"><?php esc_html_e( 'Show more details', 'like-photos' ); ?></span></button>

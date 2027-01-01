@@ -375,9 +375,12 @@ function lkph_handle_connect() {
 	$account = lkph_fetch_account( $key );
 
 	if ( is_wp_error( $account ) ) {
-		$code = 'lkph_invalid_key' === $account->get_error_code() ? 'key_rejected' : $account->get_error_code();
+		if ( 'lkph_invalid_key' === $account->get_error_code() ) {
+			lkph_set_notice( 'error', 'key_rejected' );
+		} else {
+			lkph_set_notice( 'error', $account->get_error_code(), $account->get_error_data() );
+		}
 
-		lkph_set_notice( 'error', $code, $account->get_error_data() );
 		wp_safe_redirect( lkph_admin_url( 'settings' ) );
 		exit;
 	}
